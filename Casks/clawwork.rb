@@ -12,7 +12,7 @@ cask "clawwork" do
 
   app "ClawWork.app"
 
-  postflight do
-    system_command "xattr", args: ["-cr", "#{appdir}/ClawWork.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/ClawWork.app"]
   end
 end
